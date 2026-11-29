@@ -1,5 +1,5 @@
-import { Search, Star, Globe, ArrowDownWideNarrow, Rows3, LayoutGrid } from 'lucide-react'
-import { Input } from '@/components/ui'
+import { Search, Star, Globe, ArrowDownWideNarrow, Rows3, LayoutGrid, X } from 'lucide-react'
+import { Input, IconButton } from '@/components/ui'
 
 const FILTERS = [
   { id: 'all', label: 'All' },
@@ -11,15 +11,28 @@ export default function BoardToolbar({ search, onSearchChange, filter, onFilterC
   return (
     <div className="mb-2 sm:mb-3">
       <div className="flex items-center gap-2 flex-wrap">
-        <Input
-          containerClassName="relative flex-1 min-w-0 basis-40 max-w-xs"
-          icon={<Search size={14} />}
-          type="text"
-          placeholder="Filter by title or company..."
-          value={search}
-          onChange={(e) => onSearchChange(e.target.value)}
-          className="!text-xs"
-        />
+        <div className="relative flex-1 min-w-0 basis-40 max-w-xs">
+          <Input
+            containerClassName="relative w-full"
+            icon={<Search size={14} />}
+            type="text"
+            placeholder="Filter by title or company..."
+            value={search}
+            onChange={(e) => onSearchChange(e.target.value)}
+            className={`!text-xs ${search ? '!pr-7' : ''}`}
+          />
+          {search && (
+            <IconButton
+              type="button"
+              onClick={() => onSearchChange('')}
+              aria-label="Clear search"
+              title="Clear search"
+              className="absolute right-1.5 top-1/2 -translate-y-1/2 !p-1 !rounded-md text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+            >
+              <X size={13} />
+            </IconButton>
+          )}
+        </div>
 
         <div className="flex items-center shrink-0 border border-slate-200 dark:border-slate-700 rounded-lg overflow-hidden bg-white dark:bg-slate-800">
           {FILTERS.map(({ id, label, icon: Icon }) => (
