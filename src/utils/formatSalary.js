@@ -1,4 +1,4 @@
-const CURRENCY_SYMBOLS = { USD: '$', EUR: '€', GBP: '£', PHP: '₱' }
+const CURRENCY_SYMBOLS = { USD: '$', EUR: '€', GBP: '£', PHP: '₱', INR: '₹', CAD: 'CA$', AUD: 'A$', JPY: '¥', CNY: '¥', KRW: '₩', SGD: 'S$', CHF: 'CHF' }
 const PERIOD_LABELS = { yearly: '/yr', hourly: '/hr', monthly: '/mo', contract: '/contract' }
 
 function formatDecimal(value) {
