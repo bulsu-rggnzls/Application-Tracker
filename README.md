@@ -245,3 +245,7 @@ Contributions, issues, and feature suggestions are welcome!
 ## 📄 License
 
 This project is licensed under the [MIT License](LICENSE).
+
+---
+
+*Last updated: December 3, 2026*
